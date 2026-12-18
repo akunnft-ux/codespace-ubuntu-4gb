@@ -32,7 +32,7 @@
       "icons/128x128@2x.png",
       "icons/icon.png"
     ],
-    "category": "Office",
+    "category": "Utility",
     "shortDescription": "Aplikasi kasir desktop ringan",
     "longDescription": "Aplikasi kasir desktop sederhana dengan fitur manajemen produk, transaksi, riwayat, dan laporan ringkas.",
     "linux": {
