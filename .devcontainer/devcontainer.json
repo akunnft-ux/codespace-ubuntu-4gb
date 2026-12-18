@@ -1,0 +1,10 @@
+{
+  "name": "Ubuntu (4GB RAM)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "4gb",
+    "storage": "32gb"
+  },
+  "remoteUser": "vscode"
+}
