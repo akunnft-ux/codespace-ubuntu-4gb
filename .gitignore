@@ -1,0 +1,16 @@
+# Rust / Tauri
+/target/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Node
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

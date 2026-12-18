@@ -1,10 +1,28 @@
 {
-  "name": "Ubuntu (4GB RAM)",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "name": "Ubuntu (4GB RAM) - Tauri Dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "hostRequirements": {
     "cpus": 2,
     "memory": "4gb",
     "storage": "32gb"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest",
+      "profile": "minimal"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "rust-lang.rust-analyzer",
+        "tauri-apps.tauri-vscode"
+      ]
+    }
   },
   "remoteUser": "vscode"
 }

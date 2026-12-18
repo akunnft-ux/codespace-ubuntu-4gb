@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KasirApp</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">K</div>
+        <div>
+          <div class="brand-name">KasirApp</div>
+          <div class="brand-sub">Point of Sale</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="pos">
+          <span class="nav-icon">▣</span><span>Kasir</span>
+        </button>
+        <button class="nav-item" data-page="products">
+          <span class="nav-icon">◫</span><span>Produk</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon">☰</span><span>Riwayat</span>
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="store-name" id="storeNameDisplay">Toko Saya</div>
+        <button class="btn-link" id="btnEditStore">Ubah nama toko</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="topbar-date" id="todayDate"></p>
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-primary" id="btnQuickPos">+ Transaksi Baru</button>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-label">Penjualan Hari Ini</div>
+            <div class="stat-value" id="statTodaySales">Rp 0</div>
+            <div class="stat-note" id="statTodaySalesNote">0 transaksi</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Transaksi Hari Ini</div>
+            <div class="stat-value" id="statTodayCount">0</div>
+            <div class="stat-note">Transaksi selesai</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Produk</div>
+            <div class="stat-value" id="statProducts">0</div>
+            <div class="stat-note" id="statLowStock">0 stok menipis</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Omzet Total</div>
+            <div class="stat-value" id="statTotalRevenue">Rp 0</div>
+            <div class="stat-note">Sepanjang waktu</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Transaksi Terbaru</h2>
+            <button class="btn btn-ghost" id="btnSeeAllHistory">Lihat semua</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>No. Transaksi</th>
+                  <th>Waktu</th>
+                  <th>Item</th>
+                  <th>Metode</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="recentTxBody">
+                <tr><td colspan="5" class="empty">Belum ada transaksi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- POS -->
+      <section class="page" id="page-pos">
+        <div class="pos-layout">
+          <div class="pos-left">
+            <div class="panel">
+              <div class="pos-toolbar">
+                <input type="text" class="input" id="posSearch" placeholder="Cari produk / SKU..." />
+                <select class="input" id="posCategory">
+                  <option value="all">Semua kategori</option>
+                </select>
+              </div>
+              <div class="product-grid" id="posProductGrid"></div>
+            </div>
+          </div>
+          <div class="pos-right">
+            <div class="panel cart-panel">
+              <div class="panel-head">
+                <h2>Keranjang</h2>
+                <button class="btn btn-ghost danger" id="btnClearCart">Kosongkan</button>
+              </div>
+              <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Keranjang masih kosong.</div>
+              </div>
+              <div class="cart-summary">
+                <div class="sum-row"><span>Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+                <div class="sum-row">
+                  <span>Diskon (Rp)</span>
+                  <input type="number" class="input input-sm" id="cartDiscount" value="0" min="0" />
+                </div>
+                <div class="sum-row">
+                  <span>Pajak (%)</span>
+                  <input type="number" class="input input-sm" id="cartTax" value="0" min="0" />
+                </div>
+                <div class="sum-row total"><span>Total</span><span id="cartTotal">Rp 0</span></div>
+                <div class="sum-row">
+                  <span>Metode bayar</span>
+                  <select class="input input-sm" id="paymentMethod">
+                    <option value="Tunai">Tunai</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="Transfer">Transfer</option>
+                  </select>
+                </div>
+                <div class="sum-row" id="cashRow">
+                  <span>Uang diterima</span>
+                  <input type="number" class="input input-sm" id="cashReceived" value="0" min="0" />
+                </div>
+                <div class="sum-row"><span>Kembalian</span><span id="changeAmount">Rp 0</span></div>
+                <button class="btn btn-primary btn-block" id="btnCheckout">Proses Pembayaran</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section class="page" id="page-products">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Daftar Produk</h2>
+            <div class="panel-actions">
+              <input type="text" class="input" id="productSearch" placeholder="Cari produk..." />
+              <button class="btn btn-primary" id="btnAddProduct">+ Tambah Produk</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Nama</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="page" id="page-history">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Riwayat Transaksi</h2>
+            <div class="panel-actions">
+              <input type="date" class="input" id="historyDate" />
+              <input type="text" class="input" id="historySearch" placeholder="Cari no. transaksi..." />
+              <button class="btn btn-ghost" id="btnResetHistoryFilter">Reset</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>No. Transaksi</th>
+                  <th>Waktu</th>
+                  <th>Item</th>
+                  <th>Metode</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal" id="productModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Tambah Produk</h3>
+        <button class="modal-close" id="closeProductModal">&times;</button>
+      </div>
+      <form id="productForm" class="form">
+        <input type="hidden" id="productId" />
+        <div class="form-row">
+          <label>Nama produk</label>
+          <input type="text" class="input" id="productName" required />
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>SKU</label>
+            <input type="text" class="input" id="productSku" placeholder="Otomatis jika kosong" />
+          </div>
+          <div class="form-row">
+            <label>Kategori</label>
+            <input type="text" class="input" id="productCategory" placeholder="Contoh: Minuman" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <label>Harga (Rp)</label>
+            <input type="number" class="input" id="productPrice" min="0" required />
+          </div>
+          <div class="form-row">
+            <label>Stok</label>
+            <input type="number" class="input" id="productStock" min="0" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelProductModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div class="modal" id="receiptModal">
+    <div class="modal-card receipt-card">
+      <div class="modal-head no-print">
+        <h3>Struk Pembayaran</h3>
+        <button class="modal-close" id="closeReceiptModal">&times;</button>
+      </div>
+      <div class="receipt" id="receiptContent"></div>
+      <div class="modal-actions no-print">
+        <button class="btn btn-ghost" id="closeReceiptBtn">Tutup</button>
+        <button class="btn btn-primary" id="btnPrintReceipt">Cetak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC CONFIRM/ALERT -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-card modal-small">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Konfirmasi</h3>
+        <button class="modal-close" id="closeConfirmModal">&times;</button>
+      </div>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="confirmCancel">Batal</button>
+        <button class="btn btn-primary" id="confirmOk">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
