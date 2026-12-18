@@ -14,12 +14,13 @@ sudo apt-get install -y \
   libayatana-appindicator3-dev \
   librsvg2-dev \
   libwebkit2gtk-4.1-dev \
-  libsoup-3.0-dev \
-  libjavascriptcoregtk-4.1-dev \
   patchelf \
-  libxdo-dev
+  libjavascriptcoregtk-4.1-dev \
+  libsoup-3.0-dev
 
-echo "==> Installing Tauri CLI..."
-cargo install tauri-cli --version '^2.0.0' --locked || true
+echo "==> Installing Tauri CLI (may take a few minutes)..."
+if ! command -v cargo-tauri >/dev/null 2>&1; then
+  cargo install tauri-cli --version '^2.0.0' --locked || echo "Tauri CLI install failed, retry manually: cargo install tauri-cli --version '^2.0.0' --locked"
+fi
 
-echo "==> Done. You can build with: cargo tauri build"
+echo "==> Done. Build with: cargo tauri build"
